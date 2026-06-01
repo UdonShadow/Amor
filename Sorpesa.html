@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños, Mi Amor 💜</title>
+    <style>
+        /* Paleta de colores: Verde Agua (#45b69c), Calipso (#00a8e8), Morado (#7209b7), Blanco (#ffffff), Negro (#121212) */
+        :root {
+            --bg-dark: #0a0a0c;
+            --card-bg: #16161a;
+            --text-light: #ffffff;
+            --text-muted: #a0a0b8;
+            --verde-agua: #45b69c;
+            --calipso: #00a8e8;
+            --morado: #7b2cbf;
+            --morado-light: #9d4edd;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Elementos flotantes de fondo (Flores y Estrellas) */
+        .decorations-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.25;
+            animation: floatAnimation 12s linear infinite;
+        }
+
+        @keyframes floatAnimation {
+            0% { transform: translateY(105vh) rotate(0deg) translateX(0); }
+            50% { transform: translateY(50vh) rotate(180deg) translateX(20px); }
+            100% { transform: translateY(-10vh) rotate(360deg) translateX(-20px); }
+        }
+
+        /* Contenedor Principal */
+        .main-container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid var(--morado);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--calipso);
+            text-shadow: 0 0 15px var(--morado);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--verde-agua);
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        /* Sección de Introducción Interactiva (Juego) */
+        .game-section {
+            background-color: var(--card-bg);
+            border: 1px solid #2a2a35;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            margin-bottom: 40px;
+        }
+
+        .game-title {
+            color: var(--verde-agua);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        .game-box {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border: 2px dashed var(--calipso);
+            border-radius: 10px;
+            background: rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        .trivia-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+            max-width: 500px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--morado), var(--calipso));
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px var(--morado-light);
+        }
+
+        /* Sección Oculta de la Carta */
+        .letter-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background: linear-gradient(to bottom, #111116, #1a1a24);
+            border: 2px solid var(--verde-agua);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            margin-bottom: 40px;
+        }
+
+        .letter-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #f0f0f5;
+            text-align: justify;
+            white-space: pre-line;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+        }
+
+        /* Carrusel y Gustos Favoritos */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .showcase-grid { grid-template-columns: 1fr; }
+            .trivia-options { grid-template-columns: 1fr; }
+        }
+
+        .showcase-box {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 5px solid var(--morado);
+        }
+
+        .showcase-box h3 {
+            color: var(--calipso);
+            margin-bottom: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+
+        .list-items {
+            list-style: none;
+        }
+
+        .list-items li {
+            padding: 8px 0;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+        }
+
+        .list-items li::before {
+            content: "✨";
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Reproductor de Música Simulado */
+        .music-player {
+            background: linear-gradient(45deg, #16161a, #221a30);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            border: 1px solid var(--morado);
+        }
+
+        .player-title {
+            color: var(--verde-agua);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* Estilo para los SVGs incrustados de flores */
+        .flower-svg {
+            width: 40px;
+            height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decoraciones Flotantes de Fondo -->
+    <div class="decorations-container" id="decorations"></div>
+
+    <div class="main-container">
+        <header>
+            <h1>¡Feliz Cumpleaños número 18, mi Amor! 🎉</h1>
+            <p>Un espacio interactivo hecho con todo mi corazón para usted</p>
+        </header>
+
+        <!-- SECCIÓN DE JUEGO INTERACTIVO -->
+        <section class="game-section" id="game-container">
+            <h2 class="game-title">✨ Juego del Amor: Descubra su Regalo ✨</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Responda correctamente estas preguntas sobre nosotros y sus gustos para abrir la carta secreta.</p>
+            
+            <div class="game-box" id="trivia-box">
+                <!-- El contenido se cargará dinámicamente con JS -->
+                <p id="question-text" style="font-size: 1.2rem; font-weight: bold;"></p>
+                <div class="trivia-options" id="options-container"></div>
+            </div>
+            <p id="game-feedback" style="font-weight: bold; min-height: 24px;"></p>
+        </section>
+
+        <!-- SECCIÓN OCULTA DE LA CARTA -->
+        <section class="letter-section" id="secret-letter">
+            <h2 style="color: var(--calipso); text-align: center; margin-bottom: 30px; font-size: 2rem;">Para usted, Amor. 💜</h2>
+            <div class="letter-content">
+<p>Hoy cumple 18 años. Qué extraño se siente escribir eso, porque mientras pienso en todo lo que hemos vivido juntos, siento que el tiempo pasó demasiado rápido y demasiado lento al mismo tiempo. Rápido porque parece que fue ayer cuando comenzamos a hablar más seguido, cuando poco a poco usted se fue convirtiendo en alguien indispensable para mí. Y lento porque en este año y diez meses hemos vivido tantas cosas, compartido tantos momentos y sentido tantas emociones, que parece que hubiera pasado mucho más tiempo.</p>
+
+<p>En este día tan importante quería regalarle algo más que unas simples palabras. Quería dejarle una parte de mi corazón escrita aquí, para que cuando lo lea recuerde quiénes hemos sido, quiénes somos y todo lo que todavía nos queda por vivir.</p>
+
+<p>Si cierro los ojos y pienso en nosotros, recuerdo cómo empezó todo. Quizás ninguno de los dos imaginó que llegaríamos hasta aquí. Quizás ninguno sabía que detrás de aquellas conversaciones se estaba formando algo tan especial. Poco a poco usted comenzó a ocupar un espacio cada vez más grande en mi vida. Sin darme cuenta, sus mensajes se volvieron parte de mis días, su voz parte de mi tranquilidad y su sonrisa una de las cosas que más felicidad me producen.</p>
+
+<p>Hay muchos recuerdos que llevo conmigo, pero algunos jamás los voy a olvidar. Nunca olvidaré aquellos momentos en el liceo cuando tomarnos de la mano parecía una aventura secreta. Puede sonar algo pequeño para otras personas, pero para mí era algo enorme. Sentir su mano junto a la mía era suficiente para alegrarme el día entero. Tampoco olvidaré aquel viaje a la nieve, donde volvimos a compartir esos momentos tan nuestros. Son recuerdos simples, pero son precisamente esos recuerdos los que terminan quedándose para siempre.</p>
+
+<p>A lo largo de este tiempo también hemos tenido momentos difíciles. Hemos conocido problemas, discusiones, inseguridades y situaciones causadas por personas externas que intentaron afectar lo que teníamos. Hubo momentos en los que las cosas parecían más complicadas de lo que deberían ser. Sin embargo, aquí seguimos. Y eso es algo que admiro profundamente de nosotros. Porque amar no es solamente estar juntos cuando todo es fácil. Amar también es decidir quedarse cuando las cosas se vuelven difíciles. Es elegir a la misma persona una y otra vez.</p>
+
+<p><strong>Y yo la sigo eligiendo a usted.</strong></p>
+
+<p>La elijo por su forma de ser. La elijo porque es una mujer increíblemente esforzada. Porque cuando algo le importa, entrega todo de sí misma para conseguirlo. Porque tiene una pasión que admiro profundamente. Porque incluso en los días donde quizás usted no ve todo lo valiosa que es, yo sí lo veo.</p>
+
+<p>La elijo por su sonrisa. Esa sonrisa que tantas veces me ha alegrado los días más pesados. Esa sonrisa que me hace sentir que todo está bien por unos segundos. Esa sonrisa que podría reconocer entre miles.</p>
+
+<p>La elijo por cada conversación que hemos tenido hasta altas horas de la noche. Por cada momento donde nos hemos extrañado. Por cada risa compartida. Por cada abrazo. Por cada mirada. Por cada vez que hemos estado el uno para el otro cuando más lo necesitábamos.</p>
+
+<p>Amor, hoy usted cumple 18 años y comienza una nueva etapa de su vida. Quizás el mundo le exigirá más cosas. Quizás vendrán nuevas responsabilidades, nuevos desafíos y nuevas metas. Pero quiero que recuerde algo: nunca dude de lo capaz que es. Usted tiene una fuerza enorme dentro de sí. Tiene sueños, tiene talento y tiene una determinación que muchas veces ni siquiera reconoce en usted misma.</p>
+
+<p>Deseo que este nuevo año de vida le traiga felicidad, experiencias hermosas, oportunidades y muchas razones para sonreír. Deseo que pueda cumplir cada uno de sus objetivos y que nunca deje de perseguir aquello que ama.</p>
+
+<p>Y si algún día las cosas se vuelven difíciles, quiero que recuerde que no tiene que enfrentarlas sola. Porque aquí estaré yo. Como compañero, como apoyo, como alguien que cree en usted incluso cuando usted misma pueda llegar a dudar.</p>
+
+<p>Gracias por este año y diez meses. Gracias por cada recuerdo que hemos construido. Gracias por enviar tanta luz a mi vida. Gracias por permitirme conocer a la persona maravillosa que es. Gracias por cada momento en el que me ha hecho sentir amado.</p>
+
+<p>No sé qué nos deparará el futuro. Nadie puede saberlo. Pero sí sé algo: si pudiera volver atrás y elegir de nuevo, volvería a escoger cada momento que nos llevó hasta aquí. Volvería a escoger nuestras conversaciones, nuestras risas, nuestros recuerdos y, sobre todo, volvería a escogerla a usted.</p>
+
+<p>Feliz cumpleaños, Amor.<br>Espero que cuando mire hacia atrás dentro de muchos años pueda recordar este momento y sonreír. Porque una de las mejores cosas que me han pasado en la vida ha sido conocerla y compartir este camino junto a usted.</p>
+
+<p style="text-align: center; font-size: 1.3rem; color: var(--morado-light); font-weight: bold; margin-top: 30px;">La amo con todo mi corazón, más de lo que estas palabras pueden expresar.<br>Con todo mi amor, siempre. 💜😽</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE GUSTOS Y MULTIMEDIA -->
+        <h2 style="color: var(--verde-agua); text-align: center; margin-bottom: 20px;">Espacio de Tus Cosas Favoritas 🌌</h2>
+        
+        <div class="showcase-grid">
+            <div class="showcase-box" style="border-left-color: var(--verde-agua);">
+                <h3>🎥 Series y Películas Favoritas</h3>
+                <ul class="list-items">
+                    <li>One Piece 🏴‍☠️</li>
+                    <li>El Libro de la Vida 💀🌼</li>
+                    <li>El Extraño Mundo de Jack 🎃</li>
+                    <li>Susurros del Corazón 🐱🎻</li>
+                    <li>El Castillo Ambulante ⭐🏰</li>
+                    <li>Dandadan 👻👽</li>
+                    <li>Soy una Diosa 🦊⛩️</li>
+                </ul>
+            </div>
+
+            <div class="showcase-box" style="border-left-color: var(--calipso);">
+                <h3>🎵 Playlist Inspirada en Ti</h3>
+                <ul class="list-items">
+                    <li>The Weeknd</li>
+                    <li>Micro TDH</li>
+                    <li>C.R.O</li>
+                    <li>Chase Atlantic</li>
+                    <li>Cigarettes After Sex</li>
+                    <li>Måneskin</li>
+                    <li>The Neighbourhood</li>
+                    <li>Maggieliderman</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="music-player">
+            <p class="player-title">✨ "En nuestro año y diez meses, cada canción y momento me recuerda a usted" ✨</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Colores favoritos incorporados en este diseño: Verde Agua, Calipso, Morado, Blanco y Negro.</p>
+        </div>
+    </div>
+
+    <script>
+        // Generar Margaritas y Flores de Loto flotantes dinámicamente con SVG
+        const decorationsContainer = document.getElementById('decorations');
+        const colors = ['#45b69c', '#00a8e8', '#7b2cbf', '#ffffff'];
+        
+        // SVG de Margarita
+        const daisySVG = `<svg class="flower-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="3" fill="#FFD166"/>
+            <path d="M12 2C11 4 11 6 12 7C13 6 13 4 12 2Z" fill="white"/>
+            <path d="M12 17C11 18 11 20 12 22C13 20 13 18 12 17Z" fill="white"/>
+            <path d="M2 12C4 11 6 11 7 12C6 13 4 13 2 12Z" fill="white"/>
+            <path d="M17 12C18 11 20 11 22 12C20 13 18 13 17 12Z" fill="white"/>
+            <path d="M5 5C6.5 6.5 7.5 7.5 8.5 8.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M15.5 15.5C16.5 16.5 17.5 17.5 19 19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M19 5C17.5 6.5 16.5 7.5 15.5 8.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8.5 15.5C7.5 16.5 6.5 17.5 5 19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+
+        // SVG de Flor de Loto Simplificada
+        const lotusSVG = `<svg class="flower-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3C10 7 7 10 3 12C7 14 10 17 12 21C14 17 17 14 21 12C17 10 14 7 12 3Z" fill="var(--morado-light)"/>
+            <path d="M12 6C11 9 9 11 6 12C9 13 11 15 12 18C13 15 15 13 18 12C15 11 13 9 12 6Z" fill="#45b69c"/>
+        </svg>`;
+
+        for (let i = 0; i < 20; i++) {
+            const div = document.createElement('div');
+            div.className = 'floating-element';
+            div.innerHTML = i % 2 === 0 ? daisySVG : lotusSVG;
+            div.style.left = Math.random() * 100 + 'vw';
+            div.style.top = Math.random() * 100 + 'vh';
+            div.style.animationDelay = (Math.random() * 8) + 's';
+            div.style.animationDuration = (10 + Math.random() * 10) + 's';
+            decorationsContainer.appendChild(div);
+        }
+
+        // LÓGICA DEL JUEGO INTERACTIVO
+        const triviaData = [
+            {
+                question: "¿Cuánto tiempo llevamos construyendo nuestra hermosa historia juntos?",
+                options: ["1 año y 5 meses", "2 años", "1 año y 10 meses", "18 meses"],
+                answer: 2
+            },
+            {
+                question: "¿Cuál de estos recuerdos hermosos se menciona en nuestra historia?",
+                options: ["Nuestra ida al cine", "El viaje a la nieve y tomarnos de la mano en el liceo", "Cuando fuimos a la playa", "Nuestra primera fiesta"],
+                answer: 1
+            },
+            {
+                question: "¿Cuál es una de las películas o series favoritas de ella?",
+                options: ["El Castillo Ambulante", "Avatar", "Titanic", "Naruto"],
+                answer: 0
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+
+        function loadQuestion() {
+            const currentQuestion = triviaData[currentQuestionIndex];
+            document.getElementById('question-text').innerText = currentQuestion.question;
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            document.getElementById('game-feedback').innerText = '';
+
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'btn';
+                button.innerText = option;
+                button.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            const currentQuestion = triviaData[currentQuestionIndex];
+            const feedback = document.getElementById('game-feedback');
+
+            if (selectedIndex === currentQuestion.answer) {
+                feedback.style.color = "var(--verde-agua)";
+                feedback.innerText = "¡Correcto! ¡Súper bien! ✨💖";
+                
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    if (currentQuestionIndex < triviaData.length) {
+                        loadQuestion();
+                    } else {
+                        // Fin del juego exitoso
+                        document.getElementById('game-container').innerHTML = `
+                            <h2 class="game-title" style="color: var(--calipso);">¡Felicidades, mi Amor! 🎉</h2>
+                            <p style="font-size: 1.2rem; margin-bottom: 10px;">Ha superado el juego perfectamente.</p>
+                            <p style="color: var(--morado-light); font-weight: bold;">✨ Tu carta de cumpleaños ha sido desbloqueada abajo ✨</p>
+                        `;
+                        const letter = document.getElementById('secret-letter');
+                        letter.style.display = 'block';
+                        setTimeout(() => { letter.style.opacity = '1'; }, 50);
+                        letter.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 1500);
+            } else {
+                feedback.style.color = "#ff4d4d";
+                feedback.innerText = "¡Inténtalo de nuevo, mi vida! Yo sé que tú puedes. 💕";
+            }
+        }
+
+        // Iniciar el juego al cargar la página
+        loadQuestion();
+    </script>
+</body>
+</html>
+<!-- SECCIÓN DE MÚSICA DE RESPALDO -->
+<div class="music-player" style="background: #222; padding: 15px; border-radius: 10px; border: 1px solid #00a8e8; margin-bottom: 25px; text-align: center;">
+    <p style="color: #ffffff; margin-bottom: 10px;">🎵 Presiona Play para nuestra canción (Across the Stars):</p>
+    <audio controls style="width: 100%;">
+        <source src="https://ia801309.us.archive.org/26/items/star-wars-across-the-stars-love-theme/Star%20Wars%20Across%20the%20Stars%20%28Love%20Theme%29.mp3" type="audio/mpeg">
+        Tu navegador no soporta el audio.
+    </audio>
+    <p style="font-size: 0.8rem; color: #45b69c; margin-top: 5px;">✨ Si no suena, intenta darle al botón de Play nuevamente ✨</p>
+</div>
